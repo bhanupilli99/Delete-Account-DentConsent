@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delete Account - Dental App</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: #ffffff;
+      color: #333;
+      padding: 30px;
+      border-radius: 12px;
+      width: 400px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 10px;
+      color: #c0392b;
+    }
+
+    p {
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+
+    .delete-btn {
+      background: #e74c3c;
+      color: white;
+    }
+
+    .delete-btn:hover {
+      background: #c0392b;
+    }
+
+    .cancel-btn {
+      background: #7f8c8d;
+      color: white;
+    }
+
+    .cancel-btn:hover {
+      background: #636e72;
+    }
+
+    .warning {
+      color: red;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    .success {
+      color: green;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Delete Account</h2>
+    <p>This action is permanent and cannot be undone. All your medical records, consent forms, and treatment data will be deleted.</p>
+
+    <input type="text" id="username" placeholder="Enter your username">
+    <input type="password" id="password" placeholder="Enter your password">
+
+    <button class="btn delete-btn" onclick="confirmDelete()">Delete Account</button>
+    <button class="btn cancel-btn" onclick="cancelDelete()">Cancel</button>
+
+    <div id="message"></div>
+  </div>
+
+  <script>
+    function confirmDelete() {
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      const message = document.getElementById('message');
+
+      message.innerHTML = "";
+
+      if (username === "" || password === "") {
+        message.innerHTML = '<p class="warning">Please fill all fields</p>';
+        return;
+      }
+
+      // Simulated validation (replace with backend API)
+      if (username === "patient123" && password === "1234") {
+        let confirmAction = confirm("Are you absolutely sure you want to delete your account?");
+
+        if (confirmAction) {
+          // Simulate API call
+          setTimeout(() => {
+            message.innerHTML = '<p class="success">Account deleted successfully</p>';
+
+            // Clear fields
+            document.getElementById('username').value = "";
+            document.getElementById('password').value = "";
+          }, 1500);
+        } else {
+          message.innerHTML = '<p class="warning">Deletion cancelled</p>';
+        }
+      } else {
+        message.innerHTML = '<p class="warning">Invalid credentials</p>';
+      }
+    }
+
+    function cancelDelete() {
+      document.getElementById('username').value = "";
+      document.getElementById('password').value = "";
+      document.getElementById('message').innerHTML = '<p class="warning">Action cancelled</p>';
+    }
+  </script>
+
+</body>
+</html>
